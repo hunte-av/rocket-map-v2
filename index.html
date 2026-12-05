@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENS101 — Roket Simülasyon Oyunu Proje Yol Haritası (v2)</title>
+  <meta name="description" content="ENS101 MATLAB / GNU Octave Roket Simülasyon Oyunu final projesi v2 yol haritası (İki Kademeli Ayrılma ve Paraşüt Kurtarma dahil).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="doc-meta">
+        <span class="meta-code">ENS101 / ROCKET MAP V2</span>
+        <span class="meta-sep">·</span>
+        <span class="meta-text">MATLAB / GNU Octave</span>
+      </div>
+      <nav class="top-nav" aria-label="Bölüm gezintisi">
+        <a href="#ozet">Özet</a>
+        <a href="#mimari">Mimari</a>
+        <a href="#fazlar">Yol Haritası</a>
+        <a href="#seviyeler">5 Seviye</a>
+        <a href="#fizik">Fizik Modeli</a>
+        <a href="#teslimatlar">Teslimatlar</a>
+        <a href="#ekstra">Ekstra Özellikler</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Üst Başlık ve Durum Şeridi -->
+    <section id="ozet" class="hero">
+      <div class="hero-grid">
+        <div class="hero-main">
+          <p class="eyebrow">Mühendislik Uygulama Planı · V2</p>
+          <h1>Roket Simülasyon Oyunu<br>Proje Yol Haritası v2</h1>
+          <p class="lead">
+            MATLAB veya GNU Octave ile geliştirilecek 5 seviyeli roket uçuş simülasyonu için
+            mimari tasarım, sayısal doğrulama ve raporlama takvimi — <strong>İki Kademeli Ayrılma (Staging)</strong> ve
+            <strong>Paraşüt Kurtarma (Recovery)</strong> modülleri dahil.
+          </p>
+        </div>
+
+        <aside class="status-panel" aria-label="Proje durumu">
+          <div class="status-row">
+            <span class="status-label">Teslim Tarihi</span>
+            <span class="status-value mono">08.01.2027 · 17:00</span>
+          </div>
+          <div class="status-row">
+            <span class="status-label">Kalan Süre</span>
+            <span class="status-value mono" id="countdown-text">Hesaplanıyor...</span>
+          </div>
+          <div class="status-row">
+            <span class="status-label">Genel İlerleme</span>
+            <span class="status-value mono" id="overall-percent">0%</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="overall-bar" style="width: 0%"></div>
+          </div>
+          <div class="status-foot">
+            <span class="mono" id="task-counter">0 / 0 görev tamamlandı</span>
+            <div class="status-actions">
+              <button type="button" class="btn-link" id="print-btn">Yazdır / PDF</button>
+              <button type="button" class="btn-link btn-danger" id="reset-btn">Sıfırla</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Değerlendirme Ağırlıkları ve Strateji -->
+    <section class="section" aria-labelledby="weights-title">
+      <div class="section-head">
+        <span class="section-num mono">01</span>
+        <div>
+          <h2 id="weights-title">Not Ağırlıkları ve Önceliklendirme</h2>
+          <p class="section-desc">
+            Kod yapısı (%40), 5 seviyenin eksiksiz çalışması (%20) ve test/rapor (%20) toplam notun %80'ini oluşturur.
+            Önce fizik motoru ve temiz kod mimarisi kurulmalı, görsel geliştirmeler çekirdek doğrulandıktan sonra yapılmalıdır.
+          </p>
+        </div>
+      </div>
+
+      <div class="weights-grid">
+        <div class="weight-list">
+          <div class="weight-item">
+            <div class="weight-meta">
+              <span>MATLAB / Octave Programlama ve Kod Yapısı</span>
+              <span class="mono weight-val">40%</span>
+            </div>
+            <div class="weight-bar"><span style="width: 100%;" class="fill-navy"></span></div>
+          </div>
+          <div class="weight-item">
+            <div class="weight-meta">
+              <span>5 Zorunlu Seviyenin Uygulanması</span>
+              <span class="mono weight-val">20%</span>
+            </div>
+            <div class="weight-bar"><span style="width: 50%;" class="fill-navy"></span></div>
+          </div>
+          <div class="weight-item">
+            <div class="weight-meta">
+              <span>Test, Doğrulama ve Teknik Rapor</span>
+              <span class="mono weight-val">20%</span>
+            </div>
+            <div class="weight-bar"><span style="width: 50%;" class="fill-slate"></span></div>
+          </div>
+          <div class="weight-item">
+            <div class="weight-meta">
+              <span>Fizik ve Matematiksel Modelleme</span>
+              <span class="mono weight-val">10%</span>
+            </div>
+            <div class="weight-bar"><span style="width: 25%;" class="fill-slate"></span></div>
+          </div>
+          <div class="weight-item">
+            <div class="weight-meta">
+              <span>Teknik Poster ve Sunum</span>
+              <span class="mono weight-val">10%</span>
+            </div>
+            <div class="weight-bar"><span style="width: 25%;" class="fill-slate"></span></div>
+          </div>
+          <div class="weight-item">
+            <div class="weight-meta">
+              <span>Yaratıcılık ve Ek Özellikler (Bonus)</span>
+              <span class="mono weight-val">+10%</span>
+            </div>
+            <div class="weight-bar"><span style="width: 25%;" class="fill-rust"></span></div>
+          </div>
+        </div>
+
+        <div class="timeline-card">
+          <h3>Takvim Özeti (6 Aralık 2026 – 8 Ocak 2027)</h3>
+          <ol class="mini-timeline">
+            <li>
+              <span class="mono date-col">06 – 07 Ara</span>
+              <span class="phase-col"><strong>Faz 0:</strong> Ortam, veri yapıları ve varsayımlar</span>
+            </li>
+            <li>
+              <span class="mono date-col">08 – 12 Ara</span>
+              <span class="phase-col"><strong>Faz 1:</strong> Fizik motoru ve analitik doğrulama</span>
+            </li>
+            <li>
+              <span class="mono date-col">13 – 19 Ara</span>
+              <span class="phase-col"><strong>Faz 2:</strong> 5 seviyenin oyun mantığı ve çarpışma</span>
+            </li>
+            <li>
+              <span class="mono date-col">20 – 26 Ara</span>
+              <span class="phase-col"><strong>Faz 3:</strong> Teknik arayüz, çizim ve animasyon</span>
+            </li>
+            <li>
+              <span class="mono date-col">27 – 30 Ara</span>
+              <span class="phase-col"><strong>Faz 4:</strong> İki kademeli ayrılma, paraşüt kurtarma ve uç testler</span>
+            </li>
+            <li>
+              <span class="mono date-col">31 Ara – 05 Oca</span>
+              <span class="phase-col"><strong>Faz 5:</strong> Teknik rapor (8 bölüm) ve poster</span>
+            </li>
+            <li>
+              <span class="mono date-col">06 – 08 Oca</span>
+              <span class="phase-col"><strong>Faz 6:</strong> Temiz kurulum testi, paketleme ve sunum</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Klasör Mimarisi -->
+    <section id="mimari" class="section" aria-labelledby="arch-title">
+      <div class="section-head">
+        <span class="section-num mono">02</span>
+        <div>
+          <h2 id="arch-title">Önerilen Klasör ve Modül Mimarisi</h2>
+          <p class="section-desc">
+            Simülasyon, oyun mantığı ve arayüz katmanlarının ayrılması %40'lık kod yapısı değerlendirmesinde belirleyicidir.
+            App Designer (.mlapp) yerine saf .m dosyaları tercih edilerek hem kod okunabilirliği hem de Octave uyumluluğu korunur.
+          </p>
+        </div>
+      </div>
+
+      <div class="arch-grid">
+        <div class="code-box">
+          <div class="code-box-head">
+            <span class="mono">rocket-sim/</span>
+            <button type="button" class="btn-small" id="copy-tree-btn">Yapıyı Kopyala</button>
+          </div>
+          <pre id="folder-tree"><code>rocket-sim/
+├── main.m                     # Tek giriş noktası (oyunu başlatır)
+├── README.md                  # Kurulum ve oynanış talimatları
+├── config/
+│   └── rockets_config.m       # Roket tipleri (kütle, F_max, t_burn) ve sabitler
+├── physics/
+│   ├── step_rocket.m          # Tek zaman adımı entegrasyonu (Euler / RK4)
+│   ├── simulate_flight.m      # Tüm uçuş yörüngesini hesaplayan çekirdek
+│   └── check_collision.m      # Doğru parçası – çember çarpışma kontrolü
+├── game/
+│   ├── level_manager.m        # 5 seviyenin kuralları ve geçiş yönetimi
+│   ├── update_targets.m       # Level 5 hareketli hedef konum fonksiyonları
+│   └── calculate_score.m      # Seviye bazlı puanlama mantığı
+├── ui/
+│   ├── create_game_ui.m       # Pencere, kontrol paneli ve grafik eksenleri
+│   ├── animate_flight.m       # Yörünge ve roket animasyonu
+│   └── draw_hud.m             # İrtifa, hız, menzil ve yakıt göstergeleri
+└── tests/
+    └── validate_physics.m     # Analitik çözümlerle sayısal doğrulama</code></pre>
+        </div>
+
+        <div class="module-notes">
+          <div class="note-card">
+            <h3>Katman 1 — Fizik (<code>physics/</code>)</h3>
+            <p>Grafik veya kullanıcı girdisinden tamamen bağımsızdır. Yalnızca başlangıç parametrelerini alır; zaman, konum, hız dizileri ile maksimum irtifa ve menzil döndürür.</p>
+          </div>
+          <div class="note-card">
+            <h3>Katman 2 — Oyun Mantığı (<code>game/</code>)</h3>
+            <p>Seviye hedeflerini üretir, Level 5 için zaman-bağımlı hedef konumlarını hesaplar, isabet tespiti yapar ve skoru belirler. Komut satırından tek başına test edilebilir.</p>
+          </div>
+          <div class="note-card">
+            <h3>Katman 3 — Arayüz (<code>ui/</code>)</h3>
+            <p>Kontrol elemanlarını (slider, açı kutusu, roket seçici) yönetir ve simülasyon çıktısını <code>animatedline</code> / <code>drawnow limitrate</code> ile akıcı şekilde çizer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- İnteraktif Faz Bazlı Yol Haritası -->
+    <section id="fazlar" class="section" aria-labelledby="phases-title">
+      <div class="section-head section-head-split">
+        <div class="section-head-left">
+          <span class="section-num mono">03</span>
+          <div>
+            <h2 id="phases-title">Faz Bazlı Uygulama Takvimi</h2>
+            <p class="section-desc">
+              Görevleri tamamladıkça işaretleyebilirsiniz; ilerleme durumu tarayıcınızda yerel olarak saklanır.
+            </p>
+          </div>
+        </div>
+        <label class="filter-toggle">
+          <input type="checkbox" id="filter-remaining">
+          <span>Sadece kalan görevleri göster</span>
+        </label>
+      </div>
+
+      <div id="phases-container" class="phases-list"></div>
+    </section>
+
+    <!-- 5 Seviye Teknik Matrisi -->
+    <section id="seviyeler" class="section" aria-labelledby="levels-title">
+      <div class="section-head">
+        <span class="section-num mono">04</span>
+        <div>
+          <h2 id="levels-title">5 Zorunlu Seviye — Teknik Spesifikasyon</h2>
+          <p class="section-desc">
+            Her seviye bir önceki fizik ve programlama kavramının üzerine yeni bir mühendislik problemi ekler.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Seviye</th>
+              <th>Oyuncu Girdileri</th>
+              <th>Çıktı &amp; Görselleştirme</th>
+              <th>Kritik Mühendislik Detayı</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>Level 1</strong><br>Dikey Fırlatma</td>
+              <td>Roket tipi, İtki (%)</td>
+              <td>Dikey yörünge, maksimum irtifa (<i>h</i><sub>max</sub>)</td>
+              <td><i>F</i><sub>T</sub> &le; <i>mg</i> durumunda yerden kalkmama kontrolü; roket profilleri arası kütle/itki farkı.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>Level 2</strong><br>Hedef İrtifa</td>
+              <td>İtki (%)</td>
+              <td>Hedef irtifa çizgisi, gerçekleşen irtifa, hata &amp; skor</td>
+              <td>Seçilen roketin ulaşabileceği aralıkta geçerli hedef üretimi; isteğe bağlı rastgele itki sapması.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>Level 3</strong><br>Açılı Fırlatma</td>
+              <td>İtki (%), Fırlatma açısı (&theta;)</td>
+              <td>2D parabolik yörünge, <i>h</i><sub>max</sub> ve yatay menzil (<i>R</i>)</td>
+              <td>İtki vektörünün <i>F</i><sub>x</sub>, <i>F</i><sub>y</sub> bileşenlerine ayrılması; iniş anı için doğrusal interpolasyon.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>Level 4</strong><br>Sabit Hedefler</td>
+              <td>İtki (%), Fırlatma açısı (&theta;)</td>
+              <td>Sabit hedef(ler), yörünge, isabet/ıska skoru</td>
+              <td>Hızlı roketlerin hedefi atlamaması (tunneling) için doğru parçası–çember mesafe kontrolü.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>Level 5</strong><br>Hareketli Hedefler</td>
+              <td>İtki (%), Fırlatma açısı (&theta;)</td>
+              <td>Eşzamanlı hareket eden hedef + roket animasyonu</td>
+              <td>Zaman senkronizasyonu: her <i>t<sub>k</sub></i> anında roket (<i>x<sub>k</sub></i>, <i>y<sub>k</sub></i>) ile hedef (<i>x<sub>t</sub></i>(<i>t<sub>k</sub></i>), <i>y<sub>t</sub></i>(<i>t<sub>k</sub></i>)) karşılaştırması.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Fizik ve Doğrulama Referansı -->
+    <section id="fizik" class="section" aria-labelledby="physics-title">
+      <div class="section-head">
+        <span class="section-num mono">05</span>
+        <div>
+          <h2 id="physics-title">Fizik Modeli ve Doğrulama Referansı</h2>
+          <p class="section-desc">
+            Simülasyon yalnızca görsel olarak inandırıcı değil, matematiksel olarak tutarlı ve analitik çözümlerle doğrulanmış olmalıdır.
+          </p>
+        </div>
+      </div>
+
+      <div class="physics-grid">
+        <div class="formula-card">
+          <h3>Yanma Aşaması (<span class="mono">t &le; t_burn</span>)</h3>
+          <div class="eq-block mono">
+            F_T = F_max · (thrust_pct / 100)<br>
+            a_x = (F_T · cos θ) / m<br>
+            a_y = (F_T · sin θ − m · g) / m
+          </div>
+          <p class="small-note">Dikey fırlatmada θ = 90° alınır (a_x = 0). Değişken kütle eklenirse m(t) = m_dry + m_fuel · (1 − t / t_burn).</p>
+        </div>
+
+        <div class="formula-card">
+          <h3>Serbest Uçuş (<span class="mono">t &gt; t_burn</span>)</h3>
+          <div class="eq-block mono">
+            a_x = 0<br>
+            a_y = −g
+          </div>
+          <p class="small-note">Hava direnci (bonus) aktif edilirse hız yönünün tersine F_d = 0.5 · ρ · C_d · A · v² eklenir.</p>
+        </div>
+
+        <div class="formula-card">
+          <h3>Sayısal Entegrasyon (Euler)</h3>
+          <div class="eq-block mono">
+            v_x(k+1) = v_x(k) + a_x(k) · Δt<br>
+            v_y(k+1) = v_y(k) + a_y(k) · Δt<br>
+            x(k+1)   = x(k) + v_x(k) · Δt<br>
+            y(k+1)   = y(k) + v_y(k) · Δt
+          </div>
+          <p class="small-note">Not: Ödev metninde y(k+1) denklemindeki y_x,k ifadesi yazım hatasıdır; doğrusu v_y(k) olmalıdır.</p>
+        </div>
+
+        <div class="formula-card">
+          <h3>Analitik Doğrulama Kontrolü</h3>
+          <div class="eq-block mono">
+            v_b   = a_1 · t_burn<br>
+            h_1   = 0.5 · a_1 · t_burn²<br>
+            h_max = h_1 + v_b² / (2 · g)
+          </div>
+          <p class="small-note">Δt = 0.1, 0.01 ve 0.001 s için sayısal h_max ile analitik h_max arasındaki bağıl hata tablosunu rapora ekleyin.</p>
+        </div>
+
+        <div class="formula-card">
+          <h3>İki Kademeli Ayrılma (<span class="mono">Staging · v2 Kapsamı</span>)</h3>
+          <div class="eq-block mono">
+            t &le; t_b1 : m = m_1 + m_2, F = F_1<br>
+            t = t_b1 : m &larr; m − m_1,dry (MECO)<br>
+            t_b1 &lt; t &le; t_b1+t_b2 : m = m_2, F = F_2
+          </div>
+          <p class="small-note">1. kademe boş gövdesi atıldığında toplam kütle aniden düşer ve 2. kademe daha yüksek ivmeyle ateşlenir; yörüngede MECO noktası işaretlenir.</p>
+        </div>
+
+        <div class="formula-card">
+          <h3>Paraşüt Kurtarma (<span class="mono">Recovery · v2 Kapsamı</span>)</h3>
+          <div class="eq-block mono">
+            Koşul : v_y &lt; 0  ve  y &le; y_deploy<br>
+            F_d   = 0.5 · ρ · C_d,chute · A_chute · v²<br>
+            Güvenli İniş : |v_y(y=0)| &le; 5 m/s
+          </div>
+          <p class="small-note">Tepe noktası sonrası alçalışta sürüklenme alanı büyütülür; roket terminal hıza düşürülerek güvenli iniş bonusu hesaplanır.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Zorunlu Teslimat -->
+    <section id="teslimatlar" class="section" aria-labelledby="deliv-title">
+      <div class="section-head">
+        <span class="section-num mono">06</span>
+        <div>
+          <h2 id="deliv-title">Teslimatlar ve Görsel Tasarım İlkeleri</h2>
+          <p class="section-desc">
+            8 Ocak 2027 saat 17:00'ye kadar teslim edilecek üç zorunlu çıktı ve arayüz/poster için renk disiplini.
+          </p>
+        </div>
+      </div>
+
+      <div class="deliverables-grid">
+        <article class="deliv-card">
+          <span class="deliv-tag mono">Teslimat 01</span>
+          <h3>Çalışan Kaynak Kod</h3>
+          <ul>
+            <li>5 seviyenin tamamı harici araç gerektirmeden çalışmalı.</li>
+            <li>Tek dosya (<code>main.m</code>) ile başlatılabilmeli.</li>
+            <li><code>README.md</code> içinde kurulum ve oynanış talimatı bulunmalı.</li>
+            <li>Fonksiyonlar belgelenmiş ve modüler ayrılmış olmalı.</li>
+          </ul>
+        </article>
+
+        <article class="deliv-card">
+          <span class="deliv-tag mono">Teslimat 02</span>
+          <h3>Teknik Rapor</h3>
+          <ul>
+            <li>8 zorunlu bölüm eksiksiz yer almalı (Giriş, Model, Varsayımlar, Sayısal Yöntem, Mimari, 5 Seviye, Doğrulama, Sonuç).</li>
+            <li>Akış şemaları ve modül ilişkileri açıkça çizilmeli.</li>
+            <li>Analitik vs sayısal hata tabloları ve grafikleri eklenmeli.</li>
+          </ul>
+        </article>
+
+        <article class="deliv-card">
+          <span class="deliv-tag mono">Teslimat 03</span>
+          <h3>Teknik Poster</h3>
+          <ul>
+            <li>Oyun reklamı değil, mühendislik sunumu formatında olmalı.</li>
+            <li>3 sütunlu temiz ızgara: Fizik/Denklemler, Mimari + 5 Seviye ekran görüntüsü, Doğrulama/Sonuçlar.</li>
+            <li>Mat, yüksek kontrastlı renk paleti; neon ve süsleme yok.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="palette-strip">
+        <div class="palette-info">
+          <h3>Önerilen Teknik Renk Paleti (Oyun UI &amp; Poster)</h3>
+          <p>Uçuş telemetri dokümanlarından esinlenen, göz yormayan ve baskıya uygun mat tonlar:</p>
+        </div>
+        <div class="swatches">
+          <div class="swatch"><span class="chip" style="background:#F7F6F2; border:1px solid #DCD9D0;"></span><span class="mono">#F7F6F2</span><small>Zemin</small></div>
+          <div class="swatch"><span class="chip" style="background:#1A1D21;"></span><span class="mono">#1A1D21</span><small>Metin / Eksen</small></div>
+          <div class="swatch"><span class="chip" style="background:#1B365D;"></span><span class="mono">#1B365D</span><small>Yörünge</small></div>
+          <div class="swatch"><span class="chip" style="background:#A8382B;"></span><span class="mono">#A8382B</span><small>Hedef</small></div>
+          <div class="swatch"><span class="chip" style="background:#2D5E40;"></span><span class="mono">#2D5E40</span><small>İsabet</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PDF Dışı Önerilen Ekstra Mühendislik Özellikleri -->
+    <section id="ekstra" class="section" aria-labelledby="extra-title">
+      <div class="section-head section-head-split">
+        <div class="section-head-left">
+          <span class="section-num mono">07</span>
+          <div>
+            <h2 id="extra-title">Önerilen Ekstra Özellikler (PDF Dışı Fikirler)</h2>
+            <p class="section-desc">
+              Ödev metnindeki standart bonusların (rüzgâr, ses, skor tablosu) ötesinde; MATLAB/Octave'da harici kütüphanesiz uygulanabilen ve sunumda mühendislik derinliği katan özellik önerileri.
+              Eklemek istediklerini seçerek kendi kapsamını belirleyebilirsin (5 zorunlu seviye tamamlandıktan sonra uygulanmalı).
+            </p>
+          </div>
+        </div>
+        <div class="selected-pill mono" id="extra-counter">0 özellik seçildi</div>
+      </div>
+
+      <div id="extras-container" class="extras-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="mono">ENS101 · Rocket Map v2</span>
+      <a href="https://github.com/hunte-av/rocket-map-v2" target="_blank" rel="noopener noreferrer" class="mono">github.com/hunte-av/rocket-map-v2</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
